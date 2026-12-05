@@ -435,7 +435,7 @@
             console.error("Frame failed to load"); 
         };
 
-        brandFrame.src = "assets/Niran.png"; // Your fixed RC Beauty & Bakes frame
+        brandFrame.src = "assets/Niran.png";
 
         // --- Camera Setup & Swap Logic ---
         async function startCamera(facingMode) {
@@ -667,14 +667,18 @@
             btnVideo.innerHTML = '<i data-lucide="video" style="width: 28px; height: 28px;"></i>';
             lucide.createIcons();
 
-            currentMediaBlob = new Blob(recordedChunks, { type: mediaRecorder.mimeType });
+            // Use the actual MIME type recorded by the browser (strip codecs like ";codecs=vp8")
+            const rawMime = mediaRecorder.mimeType || 'video/webm';
+            const cleanMime = rawMime.split(';')[0];
+
+            currentMediaBlob = new Blob(recordedChunks, { type: cleanMime });
             const videoUrl = URL.createObjectURL(currentMediaBlob);
 
             resultVideo.src = videoUrl;
             resultVideo.style.display = 'block';
             resultImg.style.display = 'none';
             currentMediaType = 'video';
-            currentVideoExt = 'mp4'; 
+            currentVideoExt = cleanMime.includes('mp4') ? 'mp4' : 'webm';
 
             btnShare.style.display = 'flex';
             
@@ -702,13 +706,12 @@
 
             try {
                 const ext = currentMediaType === 'image' ? 'png' : currentVideoExt;
-                const mime = currentMediaType === 'image' ? 'image/png' : 'video/mp4';
+                const mime = currentMediaBlob.type || (currentMediaType === 'image' ? 'image/png' : 'video/mp4');
                 
                 const file = new File([currentMediaBlob], `niran-bites-${Date.now()}.${ext}`, { type: mime });
 
+                // Only pass `files` — omit `title` and `text` completely
                 const shareData = {
-                    title: '',
-                    text: '',
                     files: [file]
                 };
 
@@ -720,7 +723,7 @@
             } catch (error) {
                 if (error.name !== 'AbortError') {
                     console.warn('Share blocked:', error);
-                    alert("Direct video sharing is blocked. We are saving it so you can share it straight from your gallery!");
+                    alert("Direct sharing is not supported for this format on your device. Saving to your gallery instead!");
                     downloadMedia(); 
                 }
             }
