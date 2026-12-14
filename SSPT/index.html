@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Sri Sakthi Pugazh Tex — SSPT Mudichur</title>
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --maroon-dark: #380303;
+            --maroon: #5C0707;
+            --maroon-light: #7A0D0D;
+            --gold: #F4C430;
+            --gold-bright: #FFD859;
+            --gold-accent: #E6E238;
+            --purple: #3A1C6E;
+            --cream: #FFFDF7;
+            --light: #FFFFFF;
+            --danger: #ff3b30;
+            --glass-bg: rgba(56, 3, 3, 0.65);
+            --glass-border: rgba(244, 196, 48, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top, var(--maroon-light) 0%, var(--maroon) 45%, var(--maroon-dark) 100%);
+            color: var(--light);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100dvh;
+            touch-action: pan-y;
+        }
+
+        .step-screen {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: max(18px, env(safe-area-inset-top)) 18px max(22px, env(safe-area-inset-bottom));
+            overflow-y: auto;
+            z-index: 50;
+            background: radial-gradient(circle at top, var(--maroon-light) 0%, var(--maroon) 50%, var(--maroon-dark) 100%);
+        }
+
+        .step-screen.active {
+            display: flex;
+        }
+
+        .brand-card {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(25, 2, 2, 0.62);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(244, 196, 48, 0.45);
+            border-radius: 26px;
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            margin: auto 0;
+        }
+
+        /* Compact Brand Logo Container */
+        .logo-wrapper {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 12px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 2px solid var(--gold);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+            background: var(--maroon);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-wrapper.social-logo {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 2px solid var(--gold-bright);
+            background: var(--cream);
+            padding: 4px;
+        }
+
+        .logo-wrapper img.brand-logo-img {
+            width: 120%;
+            height: 120%;
+            object-fit: cover;
+            display: block;
+            border-radius: inherit;
+        }
+
+        .brand-title {
+            margin: 0 0 5px;
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--gold-bright);
+            letter-spacing: 0.3px;
+        }
+
+        .brand-subtitle {
+            margin: 0 0 18px;
+            font-size: 13px;
+            line-height: 1.48;
+            color: rgba(255, 253, 247, 0.88);
+        }
+
+        /* 3-Option Menu Grid */
+        .option-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .option-btn:active {
+            transform: scale(0.97);
+        }
+
+        .option-btn.gold {
+            background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+            color: var(--maroon-dark);
+            border: none;
+            box-shadow: 0 8px 22px rgba(244, 196, 48, 0.26);
+        }
+
+        .option-btn.purple {
+            background: linear-gradient(135deg, #54289e 0%, var(--purple) 100%);
+            color: var(--light);
+            border: 1.5px solid rgba(244, 196, 48, 0.5);
+            box-shadow: 0 8px 20px rgba(58, 28, 110, 0.42);
+        }
+
+        .option-btn.maroon-gold {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--gold-bright);
+            border: 1.5px solid rgba(244, 196, 48, 0.55);
+        }
+
+        .option-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option-icon-box {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .option-btn.gold .option-icon-box {
+            background: rgba(56, 3, 3, 0.14);
+            color: var(--maroon-dark);
+        }
+
+        .option-btn.purple .option-icon-box {
+            background: rgba(244, 196, 48, 0.18);
+            color: var(--gold-bright);
+        }
+
+        .option-btn.maroon-gold .option-icon-box {
+            background: var(--gold);
+            color: var(--maroon-dark);
+        }
+
+        /* Social Media Links (Fourth Page) */
+        .social-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        .social-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 15px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--light);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(244, 196, 48, 0.4);
+            transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .social-item:hover,
+        .social-item:active {
+            transform: translateY(-1px);
+            background: rgba(244, 196, 48, 0.16);
+            border-color: var(--gold);
+        }
+
+        .social-item-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .social-logo-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .social-logo-badge.ig {
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+        }
+
+        .social-logo-badge.fb {
+            background: #1877F2;
+        }
+
+        .social-logo-badge.yt {
+            background: #FF0000;
+        }
+
+        .btn-back-home {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--gold-bright);
+            border: 1.5px solid rgba(244, 196, 48, 0.45);
+            padding: 12px 16px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+            transition: transform 0.18s ease, background 0.2s ease;
+        }
+
+        .btn-back-home:active {
+            transform: scale(0.97);
+            background: rgba(244, 196, 48, 0.14);
+        }
+
+        /* Loading Screen */
+        #loader {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--maroon-dark);
+            z-index: 9999;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.4s ease;
+        }
+
+        #loader.active {
+            display: flex;
+        }
+
+        .spinner {
+            width: 42px;
+            height: 42px;
+            border: 3px solid rgba(244, 196, 48, 0.22);
+            border-top: 3px solid var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 16px;
+        }
+
+        #loader p {
+            font-size: 14px;
+            color: rgba(255, 253, 247, 0.82);
+            letter-spacing: 0.4px;
+            text-align: center;
+            padding: 0 24px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Booth Screen */
+        #page-booth {
+            padding: 0;
+            justify-content: center;
+            touch-action: none;
+        }
+
+        .top-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: max(18px, env(safe-area-inset-top)) 18px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 160;
+            pointer-events: none;
+        }
+
+        .glass-circle-btn {
+            width: 44px;
+            height: 44px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-bright);
+            cursor: pointer;
+            pointer-events: auto;
+            transition: transform 0.2s ease;
+        }
+
+        .glass-circle-btn:active {
+            transform: scale(0.92);
+        }
+
+        #booth-container {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000;
+            overflow: hidden;
+            width: 100%;
+            height: 100%;
+        }
+
+        #input-video {
+            display: none;
+        }
+
+        #output-canvas {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #controls {
+            position: absolute;
+            bottom: max(28px, env(safe-area-inset-bottom));
+            left: 0;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            justify-items: center;
+            padding: 0 20px;
+            z-index: 150;
+            pointer-events: none;
+        }
+
+        @media (min-width: 768px) {
+            #controls {
+                bottom: 52px;
+            }
+        }
+
+        .glass-btn {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            color: var(--gold-bright);
+        }
+
+        .glass-btn:active {
+            transform: scale(0.92);
+        }
+
+        .btn-small {
+            width: 48px;
+            height: 48px;
+        }
+
+        .btn-action {
+            width: 68px;
+            height: 68px;
+        }
+
+        .btn-action.photo {
+            background: var(--gold);
+            border: 4px solid rgba(255, 255, 255, 0.45);
+            background-clip: padding-box;
+            color: var(--maroon-dark);
+        }
+
+        .btn-action.video {
+            background: rgba(25, 2, 2, 0.72);
+            border: 2px solid var(--gold);
+            color: var(--gold-bright);
+        }
+
+        .recording {
+            background: var(--danger) !important;
+            border-color: rgba(255, 255, 255, 0.65) !important;
+            animation: pulse 2s infinite;
+        }
+
+        .recording i {
+            color: white !important;
+            fill: white !important;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.45); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 59, 48, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0); }
+        }
+
+        #countdown {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 120px;
+            font-weight: 800;
+            color: var(--gold-bright);
+            text-shadow: 0 4px 24px rgba(0, 0, 0, 0.75);
+            z-index: 50;
+            display: none;
+            pointer-events: none;
+        }
+
+        #flash {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--cream);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 100;
+            transition: opacity 0.1s ease-out;
+        }
+
+        /* Result Modal */
+        #result-modal {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(24, 2, 2, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 20px;
+        }
+
+        #result-modal.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .result-media {
+            max-width: 100%;
+            max-height: 58vh;
+            border-radius: 16px;
+            border: 2px solid rgba(244, 196, 48, 0.45);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+            object-fit: contain;
+            display: none;
+            transform: translateY(20px);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #result-modal.open .result-media {
+            transform: translateY(0);
+        }
+
+        .modal-actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 440px;
+        }
+
+        .action-btn {
+            background: rgba(255, 255, 255, 0.14);
+            color: var(--light);
+            border: 1px solid rgba(244, 196, 48, 0.35);
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            transition: transform 0.2s ease;
+        }
+
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+
+        .action-btn.share-btn {
+            background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+            color: var(--maroon-dark);
+            border: none;
+            font-weight: 800;
+        }
+
+        .modal-status {
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--gold-accent);
+            text-align: center;
+            min-height: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- START PAGE: THREE OPTIONS -->
+    <section id="page-menu" class="step-screen active">
+        <div class="brand-card">
+            <div class="logo-wrapper">
+                <img
+                    src="./assets/logo.jpeg"
+                    alt="Sri Sakthi Pugazh Tex Mudichur Logo"
+                    class="brand-logo-img"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                >
+                <!-- Fallback SSPT Mudichur Brand Emblem -->
+                <div style="display:none; width:100%; height:100%; flex-direction:column; align-items:center; justify-content:center; background:#5C0707; padding:4px;">
+                    <div style="width:54px; height:54px; border-radius:50%; background:#FFFDF7; border:2px solid #F4C430; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+                        <svg width="24" height="16" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 3C26 9 23 14 25 19C28 16 32 15 32 15C32 15 36 16 39 19C41 14 38 9 32 3Z" fill="#4A2E0B"/>
+                            <path d="M32 16C27 22 26 29 32 35C38 29 37 22 32 16Z" fill="#3A1C6E"/>
+                            <path d="M24 20C18 22 15 27 21 34C25 31 27 26 24 20Z" fill="#3A1C6E"/>
+                            <path d="M40 20C46 22 49 27 43 34C39 31 37 26 40 20Z" fill="#3A1C6E"/>
+                            <path d="M16 26C11 28 10 34 19 37C21 34 20 29 16 26Z" fill="#E6E238"/>
+                            <path d="M48 26C53 28 54 34 45 37C43 34 44 29 48 26Z" fill="#E6E238"/>
+                        </svg>
+                        <span style="font-size:11px; font-weight:900; color:#231206; letter-spacing:0.4px; line-height:1;">SSPT</span>
+                    </div>
+                    <span style="font-size:7.5px; font-weight:800; color:#FFFFFF; letter-spacing:1px; margin-top:3px;">MUDICHUR</span>
+                </div>
+            </div>
+
+            <h1 class="brand-title">Sri Sakthi Pugazh Tex</h1>
+            <p class="brand-subtitle">Choose an option below to get started</p>
+
+            <div class="option-list">
+                <!-- Option 1: Google Review -->
+                <a
+                    href="https://share.google/1NUEIc0uBsQ6ZhwBV"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="option-btn gold"
+                    onclick="handleOptionAction('review')"
+                >
+                    <span class="option-left">
+                        <span class="option-icon-box">
+                            <i data-lucide="star" style="width: 19px; height: 19px;"></i>
+                        </span>
+                        <span>1. Google Review</span>
+                    </span>
+                    <i data-lucide="chevron-right" style="width: 19px; height: 19px;"></i>
+                </a>
+
+                <!-- Option 2: Selfie Booth -->
+                <button
+                    type="button"
+                    class="option-btn purple"
+                    onclick="showPage('page-booth')"
+                >
+                    <span class="option-left">
+                        <span class="option-icon-box">
+                            <i data-lucide="camera" style="width: 19px; height: 19px;"></i>
+                        </span>
+                        <span>2. Selfie Booth</span>
+                    </span>
+                    <i data-lucide="chevron-right" style="width: 19px; height: 19px;"></i>
+                </button>
+
+                <!-- Option 3: Payment -->
+                <a
+                    href="upi://pay?pa=PPQR01.RGRFSI@iob&pn=Sri%20Sakthi%20Pugazh%20Tex&cu=INR"
+                    class="option-btn maroon-gold"
+                    onclick="handleOptionAction('payment')"
+                >
+                    <span class="option-left">
+                        <span class="option-icon-box">
+                            <i data-lucide="indian-rupee" style="width: 19px; height: 19px;"></i>
+                        </span>
+                        <span>3. Pay via UPI</span>
+                    </span>
+                    <i data-lucide="chevron-right" style="width: 19px; height: 19px;"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- OPTION 2 VIEW: SELFIE & VIDEO BOOTH -->
+    <section id="page-booth" class="step-screen">
+        <div id="loader">
+            <div class="spinner"></div>
+            <p id="loader-text">Starting Camera...</p>
+        </div>
+
+        <div id="booth-container">
+            <div class="top-bar">
+                <button type="button" class="glass-circle-btn" onclick="showPage('page-menu')" title="Back to Options">
+                    <i data-lucide="arrow-left" style="width: 20px; height: 20px;"></i>
+                </button>
+            </div>
+
+            <video id="input-video" class="input_video" playsinline autoplay muted></video>
+            <canvas id="output-canvas"></canvas>
+            <div id="countdown"></div>
+            <div id="flash"></div>
+
+            <div id="controls">
+                <button type="button" class="glass-btn btn-small" id="btn-swap" onclick="toggleCamera()" title="Swap Camera">
+                    <i data-lucide="switch-camera" style="width: 20px; height: 20px;"></i>
+                </button>
+
+                <button type="button" class="glass-btn btn-action photo" id="btn-capture" onclick="startPhotoCountdown()" title="Take Selfie">
+                    <i data-lucide="camera" style="width: 28px; height: 28px;"></i>
+                </button>
+
+                <button type="button" class="glass-btn btn-action video" id="btn-video" onclick="toggleVideoRecording()" title="Record Video">
+                    <i data-lucide="video" style="width: 28px; height: 28px;"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL MEDIA LINKS PAGE -->
+    <section id="page-socials" class="step-screen">
+        <div class="brand-card">
+            <div class="logo-wrapper social-logo">
+                <img
+                    src="./assets/logo.jpeg"
+                    alt="Sri Sakthi Pugazh Tex Emblem"
+                    class="brand-logo-img"
+                    onerror="this.src='./assets/logo.png'; this.onerror=function(){ this.style.display='none'; this.nextElementSibling.style.display='flex'; };"
+                >
+                <!-- Compact SSPT Emblem Fallback -->
+                <div style="display:none; width:100%; height:100%; flex-direction:column; align-items:center; justify-content:center; background:#FFFDF7; border-radius:50%;">
+                    <svg width="26" height="18" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M32 3C26 9 23 14 25 19C28 16 32 15 32 15C32 15 36 16 39 19C41 14 38 9 32 3Z" fill="#4A2E0B"/>
+                        <path d="M32 16C27 22 26 29 32 35C38 29 37 22 32 16Z" fill="#3A1C6E"/>
+                        <path d="M24 20C18 22 15 27 21 34C25 31 27 26 24 20Z" fill="#3A1C6E"/>
+                        <path d="M40 20C46 22 49 27 43 34C39 31 37 26 40 20Z" fill="#3A1C6E"/>
+                        <path d="M16 26C11 28 10 34 19 37C21 34 20 29 16 26Z" fill="#E6E238"/>
+                        <path d="M48 26C53 28 54 34 45 37C43 34 44 29 48 26Z" fill="#E6E238"/>
+                    </svg>
+                    <span style="font-size:11px; font-weight:900; color:#5C0707; letter-spacing:0.5px; line-height:1.1;">SSPT</span>
+                </div>
+            </div>
+
+            <h2 class="brand-title">Sri Sakthi Pugazh Tex</h2>
+            <p class="brand-subtitle">Thank you! Follow and subscribe to our official social media pages</p>
+
+            <div class="social-list">
+                <!-- Instagram -->
+                <a
+                    href="https://www.instagram.com/srisakthipugazhtex?cnvx=MWEwYTNqdHk1cXR2bA%3D%3D&utm_source=qr"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-item"
+                >
+                    <span class="social-item-left">
+                        <span class="social-logo-badge ig" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </span>
+                        <span>Instagram</span>
+                    </span>
+                    <i data-lucide="external-link" style="width: 18px; height: 18px; color: var(--gold);"></i>
+                </a>
+
+                <!-- Facebook -->
+                <a
+                    href="https://www.facebook.com/share/19h2gsC7T6/?mibextid=wwXIfr"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-item"
+                >
+                    <span class="social-item-left">
+                        <span class="social-logo-badge fb" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+                            </svg>
+                        </span>
+                        <span>Facebook</span>
+                    </span>
+                    <i data-lucide="external-link" style="width: 18px; height: 18px; color: var(--gold);"></i>
+                </a>
+
+                <!-- YouTube -->
+                <a
+                    href="https://youtube.com/@srisakthipugazhtexmudichur25?si=03KfmBj3aYfd3O8o"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-item"
+                >
+                    <span class="social-item-left">
+                        <span class="social-logo-badge yt" aria-hidden="true">
+                            <svg width="23" height="23" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                        </span>
+                        <span>YouTube</span>
+                    </span>
+                    <i data-lucide="external-link" style="width: 18px; height: 18px; color: var(--gold);"></i>
+                </a>
+            </div>
+
+            <button type="button" class="btn-back-home" onclick="showPage('page-menu')">
+                <i data-lucide="arrow-left" style="width: 17px; height: 17px;"></i>
+                Back to Options
+            </button>
+        </div>
+    </section>
+
+    <!-- Result Modal -->
+    <div id="result-modal">
+        <img id="result-img" class="result-media" src="" alt="Captured Selfie">
+        <video id="result-video" class="result-media" controls autoplay loop playsinline></video>
+
+        <div class="modal-actions">
+            <button type="button" class="action-btn share-btn" id="btn-share" onclick="shareMedia()">
+                <i data-lucide="share-2" style="width: 18px; height: 18px;"></i> Share
+            </button>
+            <button type="button" class="action-btn" onclick="downloadMedia()">
+                <i data-lucide="download" style="width: 18px; height: 18px;"></i> Save
+            </button>
+            <button type="button" class="action-btn" onclick="closeModal()">
+                <i data-lucide="rotate-ccw" style="width: 18px; height: 18px;"></i> Retake
+            </button>
+        </div>
+        <div id="modal-status" class="modal-status"></div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const pages = {
+            'page-menu': document.getElementById('page-menu'),
+            'page-booth': document.getElementById('page-booth'),
+            'page-socials': document.getElementById('page-socials')
+        };
+
+        const modalStatus = document.getElementById('modal-status');
+        const videoElement = document.getElementById('input-video');
+        const canvasElement = document.getElementById('output-canvas');
+        const canvasCtx = canvasElement.getContext('2d');
+        const loader = document.getElementById('loader');
+        const loaderText = document.getElementById('loader-text');
+        const countdownEl = document.getElementById('countdown');
+        const flashEl = document.getElementById('flash');
+        const resultModal = document.getElementById('result-modal');
+        const resultImg = document.getElementById('result-img');
+        const resultVideo = document.getElementById('result-video');
+        const btnVideo = document.getElementById('btn-video');
+        const btnShare = document.getElementById('btn-share');
+
+        const recordingCanvas = document.createElement('canvas');
+        const recordingCtx = recordingCanvas.getContext('2d');
+
+        let activePageId = 'page-menu';
+        let autoSocialsTimer = null;
+
+        let isCapturing = false;
+        let isRecording = false;
+        let isRendering = false;
+        let cropInfo = { x: 0, y: 0, w: 0, h: 0 };
+        const TARGET_ASPECT = 4 / 5;
+
+        let currentMediaType = 'image';
+        let currentMediaBlob = null;
+        let currentVideoExt = 'mp4';
+
+        let mediaRecorder;
+        let recordedChunks = [];
+        let currentFacingMode = 'user';
+        let currentStream = null;
+
+        let frameReady = false;
+        const brandFrame = new Image();
+        brandFrame.crossOrigin = 'anonymous';
+        brandFrame.onload = () => { frameReady = true; };
+        brandFrame.onerror = () => {
+            frameReady = true;
+            console.error('Frame failed to load: assets/SSPT.png');
+        };
+        brandFrame.src = 'assets/SSPT.png';
+
+        function clearAutoTimers() {
+            if (autoSocialsTimer) {
+                clearTimeout(autoSocialsTimer);
+                autoSocialsTimer = null;
+            }
+        }
+
+        function showPage(pageId) {
+            clearAutoTimers();
+            activePageId = pageId;
+
+            Object.entries(pages).forEach(([id, el]) => {
+                el.classList.toggle('active', id === pageId);
+            });
+
+            if (pageId === 'page-booth') {
+                enterBooth();
+            } else {
+                leaveBooth();
+            }
+        }
+
+        function handleOptionAction(type) {
+            setTimeout(() => {
+                showPage('page-socials');
+            }, type === 'payment' ? 600 : 300);
+        }
+
+        function scheduleAutoAdvanceToSocials(delayMs = 5000) {
+            clearAutoTimers();
+            let remaining = Math.ceil(delayMs / 1000);
+            modalStatus.textContent = `Opening social media links in ${remaining}s...`;
+
+            const interval = setInterval(() => {
+                remaining -= 1;
+                if (!resultModal.classList.contains('open')) {
+                    clearInterval(interval);
+                    return;
+                }
+                if (remaining > 0) {
+                    modalStatus.textContent = `Opening social media links in ${remaining}s...`;
+                }
+            }, 1000);
+
+            autoSocialsTimer = setTimeout(() => {
+                clearInterval(interval);
+                if (resultModal.classList.contains('open')) {
+                    closeModal(false);
+                    showPage('page-socials');
+                }
+            }, delayMs);
+        }
+
+        async function enterBooth() {
+            loader.classList.add('active');
+            loader.style.opacity = '1';
+            loaderText.textContent = 'Starting Camera...';
+            isRendering = true;
+            await startCamera(currentFacingMode);
+        }
+
+        function leaveBooth() {
+            isRendering = false;
+            if (isRecording && mediaRecorder && mediaRecorder.state === 'recording') {
+                try { mediaRecorder.stop(); } catch (_) {}
+            }
+            if (currentStream) {
+                currentStream.getTracks().forEach(track => track.stop());
+                currentStream = null;
+            }
+        }
+
+        async function startCamera(facingMode) {
+            if (currentStream) {
+                currentStream.getTracks().forEach(track => track.stop());
+                currentStream = null;
+            }
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                loader.classList.add('active');
+                loader.style.opacity = '1';
+                loaderText.textContent = 'Camera requires a supported browser over HTTPS.';
+                return;
+            }
+
+            const videoConstraints = {
+                facingMode: facingMode,
+                width: { ideal: 1280 },
+                height: { ideal: 720 }
+            };
+
+            try {
+                try {
+                    currentStream = await navigator.mediaDevices.getUserMedia({
+                        video: videoConstraints,
+                        audio: true
+                    });
+                } catch (_) {
+                    currentStream = await navigator.mediaDevices.getUserMedia({
+                        video: videoConstraints,
+                        audio: false
+                    });
+                }
+
+                videoElement.srcObject = currentStream;
+                await videoElement.play();
+                isRendering = true;
+                requestAnimationFrame(renderLoop);
+            } catch (err) {
+                console.error('Camera access error:', err);
+                loader.classList.add('active');
+                loader.style.opacity = '1';
+                loaderText.textContent = 'Camera permission denied or unavailable. Please allow camera access.';
+            }
+        }
+
+        function toggleCamera() {
+            if (isCapturing || isRecording) return;
+            currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
+            loader.classList.add('active');
+            loader.style.opacity = '1';
+            loaderText.textContent = 'Switching Camera...';
+            startCamera(currentFacingMode);
+        }
+
+        function renderLoop() {
+            if (!isRendering) return;
+
+            if (videoElement.readyState === videoElement.HAVE_ENOUGH_DATA) {
+                if (frameReady && loader.style.opacity !== '0') {
+                    loader.style.opacity = '0';
+                    setTimeout(() => loader.classList.remove('active'), 350);
+                }
+
+                if (canvasElement.width !== videoElement.videoWidth || canvasElement.height !== videoElement.videoHeight) {
+                    canvasElement.width = videoElement.videoWidth;
+                    canvasElement.height = videoElement.videoHeight;
+                }
+
+                const w = canvasElement.width;
+                const h = canvasElement.height;
+                const screenAspect = w / h;
+
+                if (screenAspect > TARGET_ASPECT) {
+                    cropInfo.h = h;
+                    cropInfo.w = h * TARGET_ASPECT;
+                    cropInfo.x = (w - cropInfo.w) / 2;
+                    cropInfo.y = 0;
+                } else {
+                    cropInfo.w = w;
+                    cropInfo.h = w / TARGET_ASPECT;
+                    cropInfo.x = 0;
+                    cropInfo.y = (h - cropInfo.h) / 2.5;
+                }
+
+                canvasCtx.fillStyle = '#000';
+                canvasCtx.fillRect(0, 0, w, h);
+
+                canvasCtx.save();
+                if (currentFacingMode === 'user') {
+                    canvasCtx.translate(w, 0);
+                    canvasCtx.scale(-1, 1);
+                }
+                canvasCtx.drawImage(videoElement, 0, 0, w, h);
+                canvasCtx.restore();
+
+                drawCropOverlay(w, h);
+                if (brandFrame.complete && brandFrame.naturalHeight !== 0) {
+                    canvasCtx.drawImage(brandFrame, cropInfo.x, cropInfo.y, cropInfo.w, cropInfo.h);
+                }
+
+                if (isRecording) {
+                    recordingCtx.drawImage(
+                        canvasElement,
+                        cropInfo.x, cropInfo.y, cropInfo.w, cropInfo.h,
+                        0, 0, cropInfo.w, cropInfo.h
+                    );
+                }
+            }
+            requestAnimationFrame(renderLoop);
+        }
+
+        function drawCropOverlay(w, h) {
+            canvasCtx.fillStyle = 'rgba(0, 0, 0, 0.85)';
+            if (cropInfo.y > 0) canvasCtx.fillRect(0, 0, w, cropInfo.y);
+            if (cropInfo.y + cropInfo.h < h) canvasCtx.fillRect(0, cropInfo.y + cropInfo.h, w, h - (cropInfo.y + cropInfo.h));
+            if (cropInfo.x > 0) canvasCtx.fillRect(0, cropInfo.y, cropInfo.x, cropInfo.h);
+            if (cropInfo.x + cropInfo.w < w) canvasCtx.fillRect(cropInfo.x + cropInfo.w, cropInfo.y, w - (cropInfo.x + cropInfo.w), cropInfo.h);
+
+            if (!isRecording) {
+                canvasCtx.strokeStyle = 'rgba(244, 196, 48, 0.35)';
+                canvasCtx.lineWidth = 1;
+                canvasCtx.strokeRect(cropInfo.x, cropInfo.y, cropInfo.w, cropInfo.h);
+            }
+        }
+
+        function startPhotoCountdown() {
+            if (isCapturing || isRecording) return;
+            isCapturing = true;
+
+            let count = 3;
+            countdownEl.style.display = 'block';
+            countdownEl.innerText = count;
+
+            const timer = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    countdownEl.innerText = count;
+                } else {
+                    clearInterval(timer);
+                    countdownEl.style.display = 'none';
+                    takePhoto();
+                }
+            }, 1000);
+        }
+
+        function takePhoto() {
+            flashEl.style.opacity = '1';
+            setTimeout(() => flashEl.style.opacity = '0', 100);
+
+            try {
+                const tempCanvas = document.createElement('canvas');
+                tempCanvas.width = cropInfo.w;
+                tempCanvas.height = cropInfo.h;
+                const tempCtx = tempCanvas.getContext('2d');
+
+                tempCtx.drawImage(
+                    canvasElement,
+                    cropInfo.x, cropInfo.y, cropInfo.w, cropInfo.h,
+                    0, 0, cropInfo.w, cropInfo.h
+                );
+
+                tempCanvas.toBlob((blob) => {
+                    currentMediaBlob = blob;
+                    const objectURL = URL.createObjectURL(blob);
+
+                    resultImg.src = objectURL;
+                    resultImg.style.display = 'block';
+                    resultVideo.style.display = 'none';
+                    currentMediaType = 'image';
+
+                    btnShare.style.display = 'flex';
+                    isRendering = false;
+                    resultModal.classList.add('open');
+                    isCapturing = false;
+                    scheduleAutoAdvanceToSocials(6000);
+                }, 'image/png');
+            } catch (err) {
+                console.error(err);
+                alert('Capture error.');
+                isCapturing = false;
+            }
+        }
+
+        function toggleVideoRecording() {
+            if (isCapturing) return;
+
+            if (isRecording) {
+                if (mediaRecorder && mediaRecorder.state === 'recording') {
+                    mediaRecorder.stop();
+                }
+                return;
+            }
+
+            try {
+                recordedChunks = [];
+                recordingCanvas.width = cropInfo.w;
+                recordingCanvas.height = cropInfo.h;
+
+                const canvasStream = recordingCanvas.captureStream(30);
+                let tracks = [...canvasStream.getVideoTracks()];
+
+                if (currentStream) {
+                    const audioTracks = currentStream.getAudioTracks();
+                    if (audioTracks.length > 0) tracks.push(audioTracks[0]);
+                }
+
+                const combinedStream = new MediaStream(tracks);
+                let mimeType = 'video/webm';
+                if (MediaRecorder.isTypeSupported('video/mp4')) {
+                    mimeType = 'video/mp4';
+                }
+
+                mediaRecorder = new MediaRecorder(combinedStream, { mimeType: mimeType });
+                mediaRecorder.ondataavailable = (e) => {
+                    if (e.data.size > 0) recordedChunks.push(e.data);
+                };
+
+                mediaRecorder.onstop = finishRecording;
+                mediaRecorder.start();
+                isRecording = true;
+
+                btnVideo.classList.add('recording');
+                btnVideo.innerHTML = '<i data-lucide="square" style="width: 24px; height: 24px; fill: white;"></i>';
+                lucide.createIcons();
+            } catch (e) {
+                console.error('Recording failed', e);
+                alert('Video recording is not supported on this browser.');
+            }
+        }
+
+        function finishRecording() {
+            isRecording = false;
+
+            btnVideo.classList.remove('recording');
+            btnVideo.innerHTML = '<i data-lucide="video" style="width: 28px; height: 28px;"></i>';
+            lucide.createIcons();
+
+            currentMediaBlob = new Blob(recordedChunks, { type: mediaRecorder.mimeType });
+            const videoUrl = URL.createObjectURL(currentMediaBlob);
+
+            resultVideo.src = videoUrl;
+            resultVideo.style.display = 'block';
+            resultImg.style.display = 'none';
+            currentMediaType = 'video';
+            currentVideoExt = 'mp4';
+
+            btnShare.style.display = 'flex';
+            isRendering = false;
+            resultModal.classList.add('open');
+            isCapturing = false;
+            scheduleAutoAdvanceToSocials(6000);
+        }
+
+        function downloadMedia() {
+            if (!currentMediaBlob) return;
+            clearAutoTimers();
+            const link = document.createElement('a');
+            const ext = currentMediaType === 'image' ? 'png' : currentVideoExt;
+
+            link.download = `sspt-mudichur-${Date.now()}.${ext}`;
+            link.href = URL.createObjectURL(currentMediaBlob);
+            link.click();
+
+            modalStatus.textContent = 'Saved! Opening social media links...';
+            setTimeout(() => {
+                closeModal(false);
+                showPage('page-socials');
+            }, 1000);
+        }
+
+        async function shareMedia() {
+            if (!currentMediaBlob) return;
+            clearAutoTimers();
+
+            if (!navigator.share || !navigator.canShare) {
+                alert('Sharing is not supported on this device/browser.');
+                closeModal(false);
+                showPage('page-socials');
+                return;
+            }
+
+            try {
+                const ext = currentMediaType === 'image' ? 'png' : currentVideoExt;
+                const mime = currentMediaType === 'image' ? 'image/png' : 'video/mp4';
+                const file = new File([currentMediaBlob], `sspt-mudichur-${Date.now()}.${ext}`, { type: mime });
+
+                const shareData = {
+                    title: 'Sri Sakthi Pugazh Tex',
+                    text: 'Captured at Sri Sakthi Pugazh Tex, Mudichur',
+                    files: [file]
+                };
+
+                if (navigator.canShare(shareData)) {
+                    await navigator.share(shareData);
+                    closeModal(false);
+                    showPage('page-socials');
+                } else {
+                    throw new Error('NotAllowedError');
+                }
+            } catch (error) {
+                if (error.name !== 'AbortError') {
+                    console.warn('Share blocked:', error);
+                    downloadMedia();
+                } else {
+                    scheduleAutoAdvanceToSocials(4000);
+                }
+            }
+        }
+
+        function closeModal(resumeBooth = true) {
+            clearAutoTimers();
+            modalStatus.textContent = '';
+            resultModal.classList.remove('open');
+            if (currentMediaType === 'video') {
+                resultVideo.pause();
+                resultVideo.src = '';
+            }
+
+            if (resumeBooth && activePageId === 'page-booth') {
+                isRendering = true;
+                requestAnimationFrame(renderLoop);
+            }
+        }
+    </script>
+</body>
+</html>
