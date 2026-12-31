@@ -745,6 +745,7 @@
 
         let activePageId = 'page-menu';
         let autoSocialsTimer = null;
+        let autoSocialsInterval = null;
 
         let isCapturing = false;
         let isRecording = false;
@@ -776,6 +777,10 @@
                 clearTimeout(autoSocialsTimer);
                 autoSocialsTimer = null;
             }
+            if (autoSocialsInterval) {
+                clearInterval(autoSocialsInterval);
+                autoSocialsInterval = null;
+            }
         }
 
         function showPage(pageId) {
@@ -799,15 +804,15 @@
             }, 300);
         }
 
-        function scheduleAutoAdvanceToSocials(delayMs = 5000) {
+        function scheduleAutoAdvanceToSocials(delayMs = 20000) {
             clearAutoTimers();
             let remaining = Math.ceil(delayMs / 1000);
             modalStatus.textContent = `Opening social media links in ${remaining}s...`;
 
-            const interval = setInterval(() => {
+            autoSocialsInterval = setInterval(() => {
                 remaining -= 1;
                 if (!resultModal.classList.contains('open')) {
-                    clearInterval(interval);
+                    clearAutoTimers();
                     return;
                 }
                 if (remaining > 0) {
@@ -816,7 +821,7 @@
             }, 1000);
 
             autoSocialsTimer = setTimeout(() => {
-                clearInterval(interval);
+                clearAutoTimers();
                 if (resultModal.classList.contains('open')) {
                     closeModal(false);
                     showPage('page-socials');
@@ -1016,7 +1021,7 @@
                     isRendering = false;
                     resultModal.classList.add('open');
                     isCapturing = false;
-                    scheduleAutoAdvanceToSocials(6000);
+                    scheduleAutoAdvanceToSocials(20000);
                 }, 'image/png');
             } catch (err) {
                 console.error(err);
@@ -1092,7 +1097,7 @@
             isRendering = false;
             resultModal.classList.add('open');
             isCapturing = false;
-            scheduleAutoAdvanceToSocials(6000);
+            scheduleAutoAdvanceToSocials(20000);
         }
 
         function downloadMedia() {
